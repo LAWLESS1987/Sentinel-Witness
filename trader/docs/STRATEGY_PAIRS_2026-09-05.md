@@ -36,6 +36,10 @@ dates and the rule scored only on the rest; in walk-forward the entire search
 | walk-forward | majority of folds AND p ≤ 0.05 | **1 of 5** positive, p = 0.969, mean out-of-sample **−6.14%** |
 | PBO (CSCV) | < 0.5 | **0.386** — pass |
 
+> **Corrected 2026-12-05 (covenant DSR-ZERO-FROM-ANNUALIZED-2026-12-04, covenant KNOWN_ISSUES A521; carried to this copy).**
+> Recomputed in covenant on the same data with the corrected deflated Sharpe: 0.0109, against the same expected
+> best of 3.30. Still FAIL.
+
 PBO passing is worth a sentence because it is the first time any test has. It
 says the in-sample winner lands above the out-of-sample median more often
 than not — the *selection* is not worthless. But the thing selected still
