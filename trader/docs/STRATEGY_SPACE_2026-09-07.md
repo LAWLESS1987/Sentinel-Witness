@@ -39,6 +39,12 @@ price history. All tested here. All dead.**
 | Chart patterns — Elliott, Fibonacci, Ichimoku, candlesticks | — | same price series, no independent information; nothing here to test that the above has not covered |
 | DCA | — | not alpha. A schedule that removes timing decisions, which is a behavioural benefit, not an edge |
 
+> **Note 2026-12-05 (covenant KNOWN_ISSUES A521).** Every "DSR 0.0000" / "DSR 0.000" in this table came from a
+> deflated Sharpe that mixed annualized and per-observation units. Where covenant recomputed on saved data
+> (`strategy_validate.py`, cross-sectional, pairs) the corrected values are 0.0000 to 0.0483, all far below 0.95,
+> so those verdicts stand. The intraday run and `d2_regime_deep.py` were not recomputed (inputs not saved or absent):
+> UNDETERMINED, not restated.
+
 **Group A is exhausted.** Five mechanism classes, well over 1,900 variants,
 nothing surviving deflation and walk-forward together — including at zero
 modelled cost, which rules out fees as the explanation.
