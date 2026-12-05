@@ -42,6 +42,10 @@ impossible in the world and useful in the lab:
 | SOL 1h | DSR 0.0000 | DSR 0.0000 | **DSR 0.0000** |
 | ADA 4h | DSR 0.0000 | DSR 0.0019 | **DSR 0.0001** |
 
+> **Note 2026-12-05 (covenant KNOWN_ISSUES A521).** The DSR figures in this document came from a deflated Sharpe
+> that mixed annualized and per-observation units. They were NOT recomputed: the live intraday candles were never
+> saved. The figures are UNDETERMINED, not restated; nothing here measured a surviving edge either way.
+
 **At zero cost the deflated Sharpe is still zero.** Fees are not hiding an
 edge; there is no edge underneath them. That closes the fee-tier argument as a
 route to profitability — it would matter if there were something to protect,
