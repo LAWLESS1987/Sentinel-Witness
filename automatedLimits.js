@@ -30,7 +30,17 @@ export function isValidLimit(raw) {
  * render "$0" and have it read as a real answer. */
 export function computeMaxDailyExposure(maxPerTradeUsd, maxDailyTradesCount) {
   if (!isValidLimit(String(maxPerTradeUsd)) || !isValidLimit(String(maxDailyTradesCount))) return null;
-  return Number(maxPerTradeUsd) * Number(maxDailyTradesCount);
+  // Each input can be finite while the product is not ("1e308" x "2" is Infinity). An exposure that cannot be
+  // computed is not a number to show or confirm against, so it is null like any other invalid input (fail-closed).
+  const exposure = Number(maxPerTradeUsd) * Number(maxDailyTradesCount);
+  return Number.isFinite(exposure) ? exposure : null;
+}
+
+/** The modal's confirm rule: both inputs valid AND a finite worst-case exposure. Stricter than isValidLimit on
+ * purpose -- it can only refuse more than the gate's per-field check, never allow more. */
+export function canConfirmLimits(maxPerTradeUsd, maxDailyTradesCount) {
+  return isValidLimit(maxPerTradeUsd) && isValidLimit(maxDailyTradesCount)
+    && computeMaxDailyExposure(maxPerTradeUsd, maxDailyTradesCount) !== null;
 }
 
 /** null when there's no balance to relate the exposure to yet (still

@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef, useMemo } from "react";
-import { isValidLimit, computeMaxDailyExposure, computeExposurePctOfBalance } from "../lib/automatedLimits.js";
+import { isValidLimit, computeMaxDailyExposure, computeExposurePctOfBalance, canConfirmLimits } from "../lib/automatedLimits.js";
 
 /**
  * AutomatedSetupModal.jsx
@@ -98,7 +98,10 @@ export default function AutomatedSetupModal({ open, onCancel, onConfirm, usdBala
 
   const perTradeValid = isValidLimit(maxPerTradeUsd);
   const dailyCountValid = isValidLimit(maxDailyTradesCount);
-  const bothValid = perTradeValid && dailyCountValid;
+  // bothValid also requires a finite exposure: two valid fields can multiply to Infinity, and then there is
+  // no ceiling to show or to confirm against. Fail-closed: confirm stays disabled.
+  const fieldsValid = perTradeValid && dailyCountValid;
+  const bothValid = canConfirmLimits(maxPerTradeUsd, maxDailyTradesCount);
 
   const maxDailyExposure = useMemo(
     () => computeMaxDailyExposure(maxPerTradeUsd, maxDailyTradesCount),
@@ -200,7 +203,9 @@ export default function AutomatedSetupModal({ open, onCancel, onConfirm, usdBala
               ? exposurePctOfBalance !== null
                 ? `If every trade hits the per-trade cap, ${exposurePctOfBalance.toFixed(0)}% of your current $${usdBalance.toFixed(2)} balance in one day.`
                 : "If every trade hits the per-trade cap. Not a loss estimate — each trade is a grid buy, not a guaranteed loss."
-              : "Fill in both fields to see the ceiling this sets."}
+              : fieldsValid
+                ? "These limits are too large to compute a ceiling. Lower one of them."
+                : "Fill in both fields to see the ceiling this sets."}
           </div>
         </div>
 

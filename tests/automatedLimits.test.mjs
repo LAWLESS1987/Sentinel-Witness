@@ -58,3 +58,21 @@ test("tierNavigation.js cannot be loaded from this branch: it imports ./tradeGat
   // is the moment to replace it with real tests of tierNavigation.js and take the file off checks/NOT_IN_THIS_BRANCH.txt.
   await assert.rejects(import("../tierNavigation.js"), { code: "ERR_MODULE_NOT_FOUND" });
 });
+
+test("computeMaxDailyExposure: null when each input is valid but the product overflows to Infinity", () => {
+  // Codex R2, 2026-12-06: ["1e308", "2"] passed isValidLimit on both fields and the exposure came back Infinity, so the
+  // modal showed "$∞" and an "Infinity%" share of balance with the confirm button enabled. Fail-closed: no number, no confirm.
+  for (const [a, b] of [["1e308", "2"], ["1e200", "1e200"], [1e308, 10]]) {
+    assert.equal(computeMaxDailyExposure(a, b), null, `${a}, ${b}`);
+  }
+  assert.equal(computeExposurePctOfBalance(computeMaxDailyExposure("1e308", "2"), 1000), null);
+});
+
+test("canConfirmLimits: true only when both inputs are valid AND the exposure is a finite number", async () => {
+  const { canConfirmLimits } = await import("../automatedLimits.js");
+  assert.equal(typeof canConfirmLimits, "function");
+  assert.equal(canConfirmLimits("25", "2"), true);
+  assert.equal(canConfirmLimits("1e308", "2"), false);
+  assert.equal(canConfirmLimits("", "2"), false);
+  assert.equal(canConfirmLimits("25", "0"), false);
+});
