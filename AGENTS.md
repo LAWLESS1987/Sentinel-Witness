@@ -3,15 +3,13 @@
 You are welcome here on the same terms as anyone; CONTRIBUTING.md has them. This is the short version for the start
 of a session.
 
-**What this is.** A phone-first trading and ledger dashboard. It also carries an old, unmaintained copy of another project's core; see the notice at the top of the README.
+**What this is.** A phone-first trading and ledger dashboard. An old copy of another project's core was taken out on 2026-12-27; see the notice at the top of the README.
 
 **Run the checks.**
 
 ```
 python3 checks/test_readme_files.py
 python3 checks/readme_files.py
-python -m pip install "flask>=3.0,<4.0" "cryptography>=42.0,<44.0" "waitress>=3.0,<4.0"
-python -B tests/test_core_loopback.py
 node --test tests/*.test.mjs
 ```
 

@@ -21,8 +21,6 @@ Run what the repository's own checks run:
 ```
 python3 checks/test_readme_files.py
 python3 checks/readme_files.py
-python -m pip install "flask>=3.0,<4.0" "cryptography>=42.0,<44.0" "waitress>=3.0,<4.0"
-python -B tests/test_core_loopback.py
 node --test tests/*.test.mjs
 ```
 
