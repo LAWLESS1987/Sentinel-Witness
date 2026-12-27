@@ -11,8 +11,9 @@ is welcome. Do not test a deployment you do not own.
 
 ## What matters here
 
-- Anything that moves or records value (`covenant_trading_bridge.py`): a transfer that can be replayed, half-applied or credited twice.
-- The old core copy (`covenant_unified_v8.py`): its API has no authentication and must not be exposed to a network. A way to reach it from another machine with the default settings is a finding.
+- Anything in the app's files that loosens a limit on a trade (`automatedLimits.js`, `tierNavigation.js`).
+- The old core copy and the trading bridge were taken out on 2026-12-27; older commits still hold them. The copy's API has no
+  authentication: do not run it. Report a problem with the maintained versions to covenant, by the policy linked below.
 
 ## How a finding is handled
 
